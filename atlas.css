@@ -1,0 +1,628 @@
+:root {
+  color-scheme: light;
+  --ink: #1b3d36;
+  --teal: #1d4a45;
+  --teal-soft: #2f6a62;
+  --copper: #a67c4a;
+  --paper: #f6f0e4;
+  --paper-strong: #fbf7ef;
+  --line: #ffffffcc;
+  --mist: #bed5de;
+  --shadow: 0 10px 28px #1b3d3618;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--teal);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+body {
+  background: #bed5de url('sky.webp') center / cover no-repeat;
+}
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid #c4a46a; outline-offset: 2px; }
+
+.atlas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+.terrain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: calc(20px + clamp(310px, 24vw, 344px) + 12px);
+  bottom: 0;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #ffffff73 0%, #ffffff24 18%, transparent 38%),
+    linear-gradient(90deg, #ffffff38 0%, transparent 22%);
+}
+
+.mast, .folio, .tools, .help { position: absolute; z-index: 3; }
+.mast {
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  right: calc(20px + clamp(310px, 24vw, 344px) + 28px);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  pointer-events: none;
+  max-width: min(520px, 46vw);
+}
+.back, .folio, .tools, .help-card, .search, .hits { pointer-events: auto; }
+.back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  color: var(--ink);
+}
+.back-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fbf7efd9;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.back svg { width: 18px; height: 18px; }
+.back span { font-size: 13px; letter-spacing: .08em; text-shadow: 0 1px 0 #ffffffaa; }
+.titles { min-width: 0; padding-top: 2px; }
+.titles h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #16352f;
+  font: 600 clamp(26px, 2.6vw, 40px)/1.2 "Songti SC", "STSong", "Noto Serif SC", serif;
+  letter-spacing: .08em;
+  text-shadow: 0 1px 0 #ffffffaa;
+}
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #b42318;
+  color: #b42318;
+  font: 600 11px/1 "Songti SC", "STSong", serif;
+  letter-spacing: .04em;
+  transform: rotate(-8deg);
+  background: #fff8f2cc;
+}
+.titles p {
+  margin: 8px 0 0;
+  color: #2a534c;
+  font-size: 13px;
+  letter-spacing: .16em;
+}
+
+.folio {
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  width: clamp(310px, 24vw, 344px);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 12px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #f6f0e4d6;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  color: var(--teal);
+  overflow: hidden;
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1px solid #d8cbb4;
+  background: var(--paper-strong);
+}
+.search svg { width: 16px; height: 16px; color: var(--copper); flex: none; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.search input::placeholder { color: #6d847e; }
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.icon-btn svg { width: 14px; height: 14px; }
+.hits {
+  margin-top: 8px;
+  max-height: 42%;
+  overflow: auto;
+  border-radius: 14px;
+  background: #fffaf2;
+  border: 1px solid #e4d8c4;
+}
+.hit, .rank, .spot, .text-btn, .chip, .pager button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.hit, .spot {
+  display: block;
+  padding: 9px 12px;
+  border-bottom: 1px solid #eadfce;
+}
+.hit:last-child, .spot:last-child { border-bottom: 0; }
+.hit strong, .spot strong { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+.hit span, .spot span, .empty, .note { color: #4d6d67; font-size: 12px; line-height: 1.5; }
+.folio-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+.folio-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.folio-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 22px/1.25 "Songti SC", "STSong", serif;
+  letter-spacing: .06em;
+}
+.folio-head p { margin: 4px 0 0; color: #4d6d67; font-size: 12px; }
+.text-btn {
+  width: auto;
+  padding: 4px 0;
+  color: var(--copper);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
+}
+.scroll-hint {
+  margin: 6px 0 0;
+  text-align: center;
+  color: #6d847e;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.rank {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 4px;
+  border-radius: 10px;
+}
+.rank:hover, .rank:focus-visible, .spot:hover, .spot:focus-visible, .hit:hover, .hit:focus-visible {
+  background: #efe6d4;
+}
+.rank b { color: var(--copper); font-size: 12px; font-weight: 600; }
+.rank .meta { min-width: 0; }
+.rank .name {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.rank .count { color: var(--teal); font-variant-numeric: tabular-nums; }
+.bar {
+  display: block;
+  height: 4px;
+  margin-top: 5px;
+  border-radius: 99px;
+  background: #d7e4df;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #2f6a62;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+.chip {
+  flex: none;
+  width: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d8cbb4;
+  background: #fffaf2;
+  color: var(--teal);
+  font-size: 12px;
+}
+.chip[aria-pressed="true"] {
+  background: #1d4a45;
+  border-color: #1d4a45;
+  color: #f6f0e4;
+}
+.filter-select {
+  display: none;
+  width: 100%;
+  margin-bottom: 8px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid #d8cbb4;
+  background: #fffaf2;
+  padding: 0 8px;
+}
+.spot strong { font-size: 14px; }
+.spot .sub { display: block; margin-top: 3px; }
+.card {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px 2px 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.card h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 600 24px/1.3 "Songti SC", "STSong", serif;
+}
+.card .sub { margin: 0 0 12px; color: var(--copper); font-size: 13px; letter-spacing: .06em; }
+.card p { margin: 0 0 12px; color: var(--teal); font-size: 14px; line-height: 1.7; }
+.price {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.price small { display: block; margin-top: 4px; color: #5d7872; font-size: 12px; }
+.pager {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin-top: 14px;
+}
+.back-list { flex: none; }
+.pager button, .back-list {
+  flex: 1;
+  min-height: 38px;
+  border-radius: 12px;
+  border: 1px solid #d8cbb4;
+  background: #fffaf2;
+  cursor: pointer;
+}
+.back-list { width: 100%; margin-top: 8px; }
+.empty { padding: 18px 8px; text-align: center; }
+
+.tools {
+  left: 16px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - clamp(310px, 24vw, 344px) - 52px);
+  pointer-events: none;
+}
+.tools-main { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+.tool {
+  min-width: 34px;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fbf7efd9;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+.tool[aria-pressed="true"] { background: #1d4a45; color: #f6f0e4; border-color: #1d4a45; }
+.tools.folded .tools-main { display: none; }
+
+.help {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #1b3d3640;
+  pointer-events: auto;
+}
+.help[hidden] { display: none !important; }
+.help-card {
+  width: min(420px, 100%);
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fbf7ef;
+  box-shadow: var(--shadow);
+  color: var(--teal);
+}
+.help-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.help-card h2 { margin: 0; color: var(--ink); font: 600 20px/1.3 "Songti SC", "STSong", serif; }
+.help-card p, .help-card li { font-size: 13px; line-height: 1.65; }
+.help-card ul { margin: 8px 0 0; padding-left: 1.1em; }
+.help-card a { color: #1d4a45; word-break: break-all; }
+
+@media (max-width: 799px) {
+  .terrain {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: auto;
+    height: 56%;
+  }
+  .mast {
+    right: 12px;
+    max-width: none;
+    gap: 8px;
+  }
+  .titles h1 { font-size: clamp(20px, 5.6vw, 28px); letter-spacing: .04em; }
+  .titles p { margin-top: 4px; font-size: 11px; letter-spacing: .08em; }
+  .seal { width: 24px; height: 24px; font-size: 10px; }
+  .back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .folio {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 44%;
+    border-radius: 22px 22px 0 0;
+    padding: 12px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .tools {
+    left: 10px;
+    right: 10px;
+    bottom: calc(44% + 8px);
+    max-width: none;
+  }
+  .filter-select { display: block; }
+  .filters { display: none; }
+}
+
+@media (max-width: 799px) and (max-height: 480px) {
+  .terrain { height: 50%; }
+  .folio { height: 50%; }
+  .tools { bottom: calc(50% + 6px); }
+  .titles h1 { font-size: 18px; }
+  .titles p { display: none; }
+}
+
+@media (min-width: 800px) and (max-height: 560px) {
+  .titles h1 { font-size: 24px; }
+  .titles p { margin-top: 4px; }
+  .folio { top: 12px; bottom: 12px; }
+}
+
+/* Map controls and the floating travel journal. */
+[hidden] { display:none !important }
+.compass { position:absolute; z-index:3; right:calc(38px + clamp(310px,24vw,344px)); top:14px; width:81px; padding:0; border:none; background:none; cursor:pointer; color:var(--ink); filter:drop-shadow(0 3px 9px #134b451c) }
+.compass svg { display:block; width:100% }
+.compass:hover { color:#a63324 }
+.islands { position:absolute; right:calc(45px + clamp(310px,24vw,344px)); bottom:34px; display:none;
+  margin:0; width:clamp(66px,5.7vw,91px); overflow:hidden; pointer-events:none;
+  background:#eff6f29c; color:#375953; border:1px solid #f9f5e4; box-shadow:0 2px 10px #183c321e; border-radius:4px }
+.islands canvas {display:block; width:100%}
+.islands figcaption {padding:1px 0 5px; text-align:center; letter-spacing:.12em; font-size:10px }
+.atlas[data-view=nation] .islands {display:block}
+@media (max-width:799px) {
+  .islands { right:10px; bottom:calc(44% + 58px); width:44px }
+  .islands figcaption {font-size:8px; letter-spacing:0; padding-bottom:3px }
+}
+@media (max-height:560px) { .atlas[data-view=nation] .islands {display:none} }
+.atlas[data-view=spot] .atlas-stage, .atlas[data-view=spot] .atlas-fallback {
+  -webkit-mask-image:radial-gradient(ellipse 57% 55% at 50% 53%, black 42%, #000c 70%, transparent 100%);
+  mask-image:radial-gradient(ellipse 57% 55% at 50% 53%, black 42%, #000c 70%, transparent 100%);
+}
+.atlas[data-view=spot] .atlas-stage canvas { filter:saturate(1.06) }
+.folio { background:linear-gradient(157deg,#fffaf1f3,#f6f3e9e8); box-shadow:0 16px 48px #18373622, inset 0 1px 0 #fff9 }
+.folio-head { align-items:center; padding:3px 3px 5px; }
+.folio-head > div { display:flex; align-items:baseline; gap:10px }
+.folio-head h2 { font-size:21px }
+.folio-head p { font-size:11px; letter-spacing:.04em }
+.folio-body { overflow:hidden }
+.hits:not([hidden]) { max-height:none; min-height:0; flex:1 1 auto; }
+.hits:not([hidden]) + .folio-body { display:none }
+.hits strong { font-size:14px }
+.search input { font-size:14px }
+.search input::-webkit-search-cancel-button {display:none}
+.search:focus-within { outline:2px solid #44878080; outline-offset:1px }
+.filters { flex-wrap:wrap; margin-bottom:5px; padding-bottom:4px }
+.chip { padding:5px 9px }
+.chip:hover, .tool:hover, .pager button:hover { color:white; background:var(--teal-soft) }
+.bar { height:3px; background:#e0e5db }
+.bar i { background:linear-gradient(90deg,#245d53,#60978a); border-radius:4px }
+.rank { min-height:43px; padding:8px; grid-template-columns:17px 1fr }
+.rank b { font:italic 14px Georgia,serif; color:#9d693d; }
+.rank .name { font-size:14px }
+.rank .count { font-size:12px; font-weight:600 }
+.scroll { overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c4c9b7 transparent }
+.scroll-hint { margin-top:10px; font-size:12px; color:#536d61 }
+.tools {
+  padding:5px; gap:3px; border:1px solid #fff9; border-radius:30px;
+  background:#fffaf1dd; backdrop-filter:blur(15px); box-shadow:0 6px 26px #01342c18; width:max-content;
+}
+.tools-main { gap:2px }
+.tool { font-size:14px; border:0; background:none; box-shadow:none; backdrop-filter:none; min-width:36px; padding:0 12px }
+#tools-fold { padding:0; min-width:30px }
+#tools-fold svg { display:block; width:14px; margin:auto }
+.folded #tools-fold svg { transform:rotate(180deg) }
+#zoom-in, #zoom-out { font-size:20px; line-height:1; padding:0 }
+#reset-view { position:relative; margin-left:5px }
+#reset-view:before { content:""; position:absolute; left:-4px; top:20%; height:60%; width:1px; background:#b8b7a5 }
+.recent { background:#ebeee2; border-radius:12px }
+.place-nav { border-bottom:1px solid #8b9e8c42; padding-bottom:9px; flex:none }
+.text-btn { color:#865825; font-size:13px }
+.place-no { font:13px Georgia,serif; font-variant-numeric:tabular-nums; color:#52756a; letter-spacing:1.8px }
+.card { overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:10px 4px 8px; scrollbar-width:thin; scrollbar-color:#c4c9b7 transparent }
+.card h2 { letter-spacing:.04em }
+.card .sub { color:#8b5428; font-size:13px }
+.card .guide-desc,.card .guide-detail { line-height:1.78; letter-spacing:0; font-size:15px; text-align:left; }
+.card .guide-focus {
+  margin: 0 0 10px;
+  color: #1b3d36;
+  font: 700 16.5px/1.72 "Songti SC", "STSong", "Noto Serif SC", serif;
+  letter-spacing: .02em;
+  text-align: left;
+}
+.card .guide-desc.is-lead {
+  color: #1b3d36;
+  font-weight: 600;
+}
+.card .guide-kicker {
+  margin: 14px 0 6px;
+  color: #8b5428;
+  font: 600 12px/1.4 "Songti SC", "STSong", serif;
+  letter-spacing: .18em;
+}
+.card .guide-detail { margin-bottom: 10px; overflow-wrap: anywhere; }
+.card .guide-poem {
+  margin: 12px 0 10px;
+  padding: 8px 11px 8px 12px;
+  border-left: 2px solid #c4a46a;
+  background: #f3ead4d0;
+  color: #3d4a38;
+}
+.card .guide-poem p {
+  margin: 0;
+  color: #24382f;
+  font: 13.5px/1.7 "Songti SC", "STSong", "Noto Serif SC", serif;
+  letter-spacing: .04em;
+  text-align: left;
+}
+.card .guide-poem cite {
+  display: block;
+  margin-top: 5px;
+  color: #8b5428;
+  font: 11.5px/1.45 "Songti SC", "STSong", serif;
+  font-style: normal;
+  letter-spacing: .06em;
+}
+.card .guide-source {
+  margin: 8px 0 4px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.card .guide-source a {
+  color: #6d5a3a;
+  text-decoration: none;
+  border-bottom: 1px solid #c4a46a88;
+}
+.card .guide-source a:hover { color: #1d4a45; }
+.card .price {
+  margin: 10px 0 2px;
+  padding: 0;
+  background: none;
+  color: #5d7872;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.card .price small { display: inline; margin: 0 0 0 8px; font-size: 11px; color: #6d847e; }
+.folio-body > .pager { margin-top: 10px; }
+.folio-body > .back-list { margin-top: 4px; }
+.pager button { text-align:center; font-size:14px; min-height:40px }
+#next-spot { background:#19554c; color:white; border-color:#19554c }
+#next-spot:hover { background:#33756a }
+.pager button:disabled { opacity:.45; cursor:default }
+.back-list { margin:6px 0 0; border:0; font-size:13px; background:none; color:#486357; min-height:33px}
+.back-list:hover { text-decoration:underline }
+.help-card { max-height:90dvh; overflow:auto }
+@media (min-width:800px){
+  .folio { padding:18px 17px 15px }
+  .atlas[data-view=spot] .folio { top:50%; transform:translateY(-50%); bottom:auto; max-height:calc(100% - 40px); padding:19px; overflow:hidden; }
+  .atlas[data-view=spot] .folio-body { flex:1 1 auto; min-height:0; margin-top:16px }
+  .atlas[data-view=spot] .card { max-height:min(56vh, calc(100dvh - 268px)); }
+  .atlas[data-view=spot] .hits:not([hidden]) { height:min(460px,60vh); flex:0 1 auto }
+  .tools { left:26px; bottom:24px }
+  .mast { top:25px; left:26px; gap:22px }
+  .titles { padding:0 }
+  .back span { display:none }
+  .back-ico { background:#fffaf0b3 }
+}
+@media(max-width:799px){
+  .compass { right:8px; top:10px; width:56px }
+  .mast { top:max(12px,env(safe-area-inset-top)); left:12px; right:58px }
+  .titles h1 { flex-wrap:nowrap; font-size:clamp(17px,5.45vw,26px) }
+  .seal { flex:none }
+  .tools { left:50%; right:auto; transform:translateX(-50%); gap:1px; padding:3px }
+  .tool { padding:0 clamp(5px,2.1vw,12px); font-size:13px; min-width:31px }
+  #tools-fold { min-width:26px }
+  .search input { font-size:16px }
+  .folio-body { margin-top:9px }
+  .card { padding:5px 4px 8px }
+  .card h2 { font-size:21px; margin-bottom:4px }
+  .card .price, .card p { margin:7px 0 }
+  .card .guide-desc,.card .guide-detail { font-size:14px; line-height:1.7 }
+  .card .guide-focus { font-size:15px; line-height:1.68; margin-bottom:8px }
+  .card .guide-kicker { margin:10px 0 4px; letter-spacing:.14em }
+  .card .guide-poem { margin:8px 0; padding:7px 10px 7px 11px }
+  .card .guide-poem p { font-size:13px; line-height:1.65 }
+  .card .price { padding:0; margin:8px 0 2px }
+  .price small { display:inline; margin-left:8px }
+  .folio-body > .pager { margin-top:8px }
+  .place-nav { padding:0 2px 4px; margin-bottom:3px }
+  .pager { margin-top:9px }
+  .folio-head { padding-block:0; margin-bottom:6px }
+  .scroll-hint { margin-top:6px; font-size:11px }
+  .rank { min-height:40px; padding:6px }
+}
+@media(max-width:799px) and (max-height:540px) and (orientation:landscape){
+  .terrain { height:100%; right:40% }
+  .folio { top:0; bottom:0; left:auto; width:40%; height:100%; border-radius:16px 0 0 16px }
+  .mast { right:40%; top:7px }
+  .tools { left:30%; bottom:5px }
+  .compass { display:none }
+  .tool { padding:0 5px; min-width:26px; font-size:12px }
+  .titles h1 { font-size:18px }
+  .titles p { display:none }
+  .card { overflow-x:hidden; overflow-y:auto; max-height:none }
+  .atlas[data-view=spot] .card { max-height:none }
+  .search { min-height:36px }
+}

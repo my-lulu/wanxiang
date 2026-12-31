@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bed5de">
+  <meta name="description" content="中国“1+N”精品自驾旅游展示，按三环、四横、五纵浏览 12 条主骨架示意线路。">
+  <title>中国“1+N”精品自驾旅游展示</title>
+  <link rel="stylesheet" href="drive.css">
+</head>
+<body>
+  <div class="drive" id="drive">
+    <div id="terrain" class="terrain"></div>
+    <div class="veil" aria-hidden="true"></div>
+
+    <header class="mast">
+      <a id="back-travel" class="back" href="./index.html?topic=travel" aria-label="返回旅行记录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="titles">
+        <h1>中国“1+N”精品自驾旅游 <i class="seal" aria-hidden="true">山河</i></h1>
+        <p>三环 · 四横 · 五纵  |  规划约 6 万公里</p>
+      </div>
+    </header>
+
+    <button id="compass" class="compass" type="button" title="朝北并复位" aria-label="朝北并复位">
+      <svg aria-hidden="true" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="26" fill="#fffaf0aa" stroke="currentColor" stroke-opacity=".42" stroke-width=".8"/>
+        <circle cx="40" cy="40" r="22.5" stroke="currentColor" stroke-width="2.5" stroke-opacity=".47" stroke-dasharray="1 4.89" fill="none"/>
+        <path d="M40 15 47 40 40 37 33 40Z" fill="#b6422e"/>
+        <path d="M40 65 33 40 40 43 47 40Z" fill="#174e48"/>
+        <path d="M40 15 40 37 47 40ZM33 40 40 43 40 65Z" fill="#151807" fill-opacity=".25"/>
+        <text x="40" y="11" text-anchor="middle" font-size="11" fill="currentColor">北</text>
+      </svg>
+    </button>
+
+    <div class="tools" id="tools" role="toolbar" aria-label="地图工具">
+      <button id="zoom-in" class="tool" type="button" aria-label="放大">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button id="zoom-out" class="tool" type="button" aria-label="缩小">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button id="reset-view" class="tool" type="button" aria-label="复位">复位</button>
+      <button id="toggle-badges" class="tool" type="button" aria-pressed="true" aria-label="路牌">路牌</button>
+    </div>
+
+    <p class="map-note">线路走向示意 · 不作导航</p>
+    <button id="open-sources" class="sources-btn" type="button" aria-haspopup="dialog" aria-controls="sources-dialog">资料来源</button>
+
+    <aside class="folio" id="folio" aria-label="自驾线路">
+      <div id="folio-list" class="folio-list">
+        <div class="folio-head">
+          <h2>自驾线路</h2>
+          <p id="route-count">12 条</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="线路分组">
+          <button class="chip" type="button" data-group="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-group="三环" aria-pressed="false"><i class="dot dot-loop" aria-hidden="true"></i>三环</button>
+          <button class="chip" type="button" data-group="四横" aria-pressed="false"><i class="dot dot-heng" aria-hidden="true"></i>四横</button>
+          <button class="chip" type="button" data-group="五纵" aria-pressed="false"><i class="dot dot-zong" aria-hidden="true"></i>五纵</button>
+        </div>
+        <div id="route-list" class="route-list"></div>
+      </div>
+
+      <div id="folio-detail" class="folio-detail" hidden>
+        <div class="detail-bar">
+          <button class="all-routes" type="button">‹ 全部线路</button>
+          <button id="tour" class="tour-btn" type="button">沿线漫游</button>
+        </div>
+        <div id="detail-scroll" class="detail-scroll"></div>
+      </div>
+    </aside>
+
+    <div id="sources-dialog" class="help" hidden role="dialog" aria-modal="true" aria-labelledby="sources-title">
+      <div class="help-card">
+        <div class="help-head">
+          <h2 id="sources-title">资料来源</h2>
+          <button id="close-sources" class="icon-btn" type="button" aria-label="关闭资料来源">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p>“1+N”里，1 是交通运输部统筹的跨区域长途公路旅游线路，N 是各省组织的省内线路。本站选取其中 12 条主骨架，按三环、四横、五纵排列，规划约 6 万公里。</p>
+        <p>地图折线连接沿途地点，用来看大致走向。配图是按主题生成的示意画面，不是现场照片。</p>
+        <ul>
+          <li><a href="https://news.cctv.com/2026/08/20/ARTIZU9Q9i4C8kz2T4wSwq08260820.shtml" rel="noreferrer" target="_blank">央视新闻《三环四横五纵 国家级自驾游路线带你触摸立体中国》</a></li>
+          <li><a href="https://www.mot.gov.cn/gongkai/zcjd/202608/t20260814_4215570.html" rel="noreferrer" target="_blank">交通运输部政策解读</a></li>
+          <li>省界取自 DataV.GeoAtlas，右下小图补充南海诸岛范围</li>
+          <li>高程来自 Mapzen、USGS SRTM 与 GMTED2010、NOAA ETOPO1</li>
+          <li>水系取自 Natural Earth 公共领域数据</li>
+          <li>Three.js r128 · MIT</li>
+        </ul>
+        <p>打开报道链接需要网络。文字为本站整理，出行请以现场公告为准。</p>
+      </div>
+    </div>
+  </div>
+  <script src="three.min.js"></script>
+  <script src="atlas-geo.js"></script>
+  <script src="drive-data.js"></script>
+  <script src="drive-map.js"></script>
+  <script src="drive.js"></script>
+</body>
+</html>
